@@ -13,4 +13,6 @@
 # limitations under the License.
 # ==============================================================================
 
-def AddNgramsCustomOp(arg0: int) -> None: ...
+import typing
+
+def AddNgramsCustomOp(arg0: typing.SupportsInt | typing.SupportsIndex) -> None: ...

@@ -13,6 +13,7 @@
 # limitations under the License.
 # ==============================================================================
 
+import typing
 from typing import Sequence
 
-def create_serialized_index_file(embedding_dim: int, serialized_config: str, userinfo: str, partition_assignment: Sequence[int], metadata: Sequence[str], compression: bool = ..., hashed_database: Sequence[int] | None = ..., float_database: Sequence[float] | None = ...) -> bytes: ...
+def create_serialized_index_file(embedding_dim: typing.SupportsInt | typing.SupportsIndex, serialized_config: str, userinfo: str, partition_assignment: Sequence[typing.SupportsInt | typing.SupportsIndex], metadata: Sequence[str], compression: bool = ..., hashed_database: Sequence[typing.SupportsInt | typing.SupportsIndex] | None = ..., float_database: Sequence[typing.SupportsFloat | typing.SupportsIndex] | None = ...) -> bytes: ...

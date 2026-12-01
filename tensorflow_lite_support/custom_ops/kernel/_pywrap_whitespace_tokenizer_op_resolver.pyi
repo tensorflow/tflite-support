@@ -13,4 +13,6 @@
 # limitations under the License.
 # ==============================================================================
 
-def AddWhitespaceTokenizerCustomOp(arg0: int) -> None: ...
+import typing
+
+def AddWhitespaceTokenizerCustomOp(arg0: typing.SupportsInt | typing.SupportsIndex) -> None: ...

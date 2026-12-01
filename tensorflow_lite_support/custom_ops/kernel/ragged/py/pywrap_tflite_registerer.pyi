@@ -13,4 +13,6 @@
 # limitations under the License.
 # ==============================================================================
 
-def TFLite_RaggedTensorToTensorRegisterer(arg0: int) -> None: ...
+import typing
+
+def TFLite_RaggedTensorToTensorRegisterer(arg0: typing.SupportsInt | typing.SupportsIndex) -> None: ...
