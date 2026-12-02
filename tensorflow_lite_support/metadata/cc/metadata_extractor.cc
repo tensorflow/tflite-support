@@ -22,6 +22,9 @@ limitations under the License.
 #include "absl/strings/str_cat.h"  // from @com_google_absl
 #include "absl/strings/str_format.h"  // from @com_google_absl
 #include "absl/strings/string_view.h"  // from @com_google_absl
+#include "flatbuffers/base.h"  // from @flatbuffers
+#include "flatbuffers/buffer.h"  // from @flatbuffers
+#include "flatbuffers/flatbuffer_builder.h"  // from @flatbuffers
 #include "flatbuffers/flatbuffers.h"  // from @flatbuffers
 #include "contrib/minizip/ioapi.h"
 #include "contrib/minizip/unzip.h"
@@ -201,31 +204,62 @@ absl::Status ModelMetadataExtractor::InitFromModelBuffer(
   // Look for the "TFLITE_METADATA" field, if any.
   for (int i = 0; i < model_->metadata()->size(); ++i) {
     const auto metadata = model_->metadata()->Get(i);
-    if (!metadata->name()) {
+    if (!metadata || !metadata->name()) {
       continue;
     }
     if (metadata->name()->str() != kMetadataBufferName) {
       continue;
     }
     const auto buffer_index = metadata->buffer();
-    const auto metadata_buffer =
-        model_->buffers()->Get(buffer_index)->data()->data();
+    if (model_->buffers() == nullptr ||
+        buffer_index >= model_->buffers()->size()) {
+      return CreateStatusWithPayload(
+          StatusCode::kInvalidArgument,
+          absl::StrFormat(
+              "Invalid metadata buffer index %u: model has %u buffers.",
+              buffer_index,
+              model_->buffers() == nullptr ? 0u : model_->buffers()->size()),
+          TfLiteSupportStatus::kInvalidFlatBufferError);
+    }
+    const auto* buffer = model_->buffers()->Get(buffer_index);
+    if (buffer == nullptr || buffer->data() == nullptr ||
+        buffer->data()->data() == nullptr) {
+      return CreateStatusWithPayload(
+          StatusCode::kInvalidArgument, "Metadata buffer data is null.",
+          TfLiteSupportStatus::kInvalidFlatBufferError);
+    }
+    constexpr size_t kMinMetadataBufferSize =
+        sizeof(flatbuffers::uoffset_t) +
+        flatbuffers::FlatBufferBuilder::kFileIdentifierLength;
+    if (buffer->data()->size() < kMinMetadataBufferSize) {
+      return CreateStatusWithPayload(
+          StatusCode::kInvalidArgument,
+          "Metadata buffer is too small to contain a valid FlatBuffer.",
+          TfLiteSupportStatus::kInvalidFlatBufferError);
+    }
+    const auto* metadata_buffer = buffer->data()->data();
     if (!tflite::ModelMetadataBufferHasIdentifier(metadata_buffer)) {
       return CreateStatusWithPayload(
           StatusCode::kInvalidArgument,
           absl::StrFormat(
               "Invalid metadata schema version: expected %s, got %s",
-              absl::string_view(tflite::ModelMetadataIdentifier())
-                  .substr(
-                      0, flatbuffers::FlatBufferBuilder::kFileIdentifierLength),
-              // Returned identifier is not null terminated; has to be
-              // truncated.
               absl::string_view(
-                  flatbuffers::GetBufferIdentifier(metadata_buffer))
-                  .substr(
-                      0,
-                      flatbuffers::FlatBufferBuilder::kFileIdentifierLength)),
+                  tflite::ModelMetadataIdentifier(),
+                  flatbuffers::FlatBufferBuilder::kFileIdentifierLength),
+              // Returned identifier is not null terminated; specify length
+              // explicitly to avoid reading past the buffer.
+              absl::string_view(
+                  flatbuffers::GetBufferIdentifier(metadata_buffer),
+                  flatbuffers::FlatBufferBuilder::kFileIdentifierLength)),
           TfLiteSupportStatus::kMetadataInvalidSchemaVersionError);
+    }
+    flatbuffers::Verifier metadata_verifier(metadata_buffer,
+                                            buffer->data()->size());
+    if (!tflite::VerifyModelMetadataBuffer(metadata_verifier)) {
+      return CreateStatusWithPayload(
+          StatusCode::kInvalidArgument,
+          "The model metadata is not a valid FlatBuffer buffer.",
+          TfLiteSupportStatus::kInvalidFlatBufferError);
     }
     model_metadata_ = tflite::GetModelMetadata(metadata_buffer);
     if (model_metadata_ == nullptr) {
