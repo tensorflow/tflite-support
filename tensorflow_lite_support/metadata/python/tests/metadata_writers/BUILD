@@ -1,4 +1,4 @@
-# Placeholder for internal Python strict library compatibility macro.
+# Placeholder: load py_library
 # Placeholder: load py_test
 
 package(
@@ -14,6 +14,7 @@ py_library(
     srcs = [
         "test_utils.py",
     ],
+    type_checking = True,
     visibility = ["//tensorflow_lite_support/metadata/python/tests:__subpackages__"],
 )
 

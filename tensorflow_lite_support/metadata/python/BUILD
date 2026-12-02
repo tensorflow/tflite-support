@@ -1,4 +1,3 @@
-# Placeholder for internal Python strict library compatibility macro.
 # Placeholder: load py_binary
 # Placeholder: load py_library
 load("//tensorflow_lite_support/metadata:build_defs.bzl", "stamp_metadata_parser_version")
@@ -47,6 +46,7 @@ py_binary(
 py_library(
     name = "metadata_writer_for_task",
     srcs = ["metadata_writer_for_task.py"],
+    type_checking = True,
     visibility = [
         "//tensorflow_lite_support:users",
     ],

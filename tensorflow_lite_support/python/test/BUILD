@@ -1,4 +1,4 @@
-# Placeholder for internal Python strict library compatibility macro.
+# Placeholder: load py_library
 
 package(
     default_visibility = ["//tensorflow_lite_support:users"],
@@ -9,6 +9,7 @@ py_library(
     name = "test_util",
     testonly = 1,
     srcs = ["test_util.py"],
+    type_checking = True,
     deps = [
         "@absl_py//absl/flags",
     ],

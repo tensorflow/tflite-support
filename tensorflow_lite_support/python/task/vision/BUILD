@@ -1,4 +1,4 @@
-# Placeholder for internal Python strict library compatibility macro.
+# Placeholder: load py_library
 
 package(
     default_visibility = ["//tensorflow_lite_support:users"],
@@ -10,6 +10,7 @@ py_library(
     srcs = [
         "image_embedder.py",
     ],
+    type_checking = True,
     deps = [
         "//tensorflow_lite_support/python/task/core:base_options",
         "//tensorflow_lite_support/python/task/processor/proto:bounding_box_pb2",
@@ -26,6 +27,7 @@ py_library(
     srcs = [
         "image_classifier.py",
     ],
+    type_checking = True,
     deps = [
         "//tensorflow_lite_support/python/task/core:base_options",
         "//tensorflow_lite_support/python/task/processor/proto:bounding_box_pb2",
@@ -42,6 +44,7 @@ py_library(
     srcs = [
         "image_segmenter.py",
     ],
+    type_checking = True,
     deps = [
         "//tensorflow_lite_support/python/task/core:base_options",
         "//tensorflow_lite_support/python/task/processor/proto:segmentation_options_pb2",
@@ -57,6 +60,7 @@ py_library(
     srcs = [
         "image_searcher.py",
     ],
+    type_checking = True,
     deps = [
         "//tensorflow_lite_support/python/task/core:base_options",
         "//tensorflow_lite_support/python/task/processor/proto:bounding_box_pb2",
@@ -74,6 +78,7 @@ py_library(
     srcs = [
         "object_detector.py",
     ],
+    type_checking = True,
     deps = [
         "//tensorflow_lite_support/python/task/core:base_options",
         "//tensorflow_lite_support/python/task/processor/proto:detection_options_pb2",

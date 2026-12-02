@@ -1,4 +1,4 @@
-# Placeholder for internal Python strict library compatibility macro.
+# Placeholder: load py_library
 
 package(
     licenses = ["notice"],  # Apache 2.0
@@ -9,6 +9,7 @@ py_library(
     srcs = [
         "text_embedder.py",
     ],
+    type_checking = True,
     visibility = ["//tensorflow_lite_support:users"],
     deps = [
         "//tensorflow_lite_support/python/task/core:base_options",
@@ -23,6 +24,7 @@ py_library(
     srcs = [
         "text_searcher.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         "//tensorflow_lite_support/python/task/core:base_options",
@@ -38,6 +40,7 @@ py_library(
     srcs = [
         "nl_classifier.py",
     ],
+    type_checking = True,
     visibility = ["//tensorflow_lite_support:users"],
     deps = [
         "//tensorflow_lite_support/python/task/core:base_options",
@@ -52,6 +55,7 @@ py_library(
     srcs = [
         "bert_nl_classifier.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:private"],
     deps = [
         "//tensorflow_lite_support/python/task/core:base_options",
@@ -65,6 +69,7 @@ py_library(
     srcs = [
         "bert_question_answerer.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         "//tensorflow_lite_support/python/task/core:base_options",
@@ -78,6 +83,7 @@ py_library(
     srcs = [
         "bert_clu_annotator.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         "//tensorflow_lite_support/python/task/core:base_options",

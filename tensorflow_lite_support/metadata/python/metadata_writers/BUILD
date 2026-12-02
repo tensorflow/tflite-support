@@ -1,4 +1,4 @@
-# Placeholder for internal Python strict library compatibility macro.
+# Placeholder: load py_library
 
 package(
     default_visibility = [
@@ -12,6 +12,7 @@ py_library(
     srcs = [
         "metadata_writer.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         ":metadata_info",
@@ -28,6 +29,7 @@ py_library(
     srcs = [
         "metadata_info.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         ":writer_utils",
@@ -41,6 +43,7 @@ py_library(
     srcs = [
         "writer_utils.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         "//tensorflow_lite_support/metadata:metadata_schema_py",
@@ -53,6 +56,7 @@ py_library(
     srcs = [
         "image_classifier.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         ":metadata_info",
@@ -67,6 +71,7 @@ py_library(
     srcs = [
         "object_detector.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         ":metadata_info",
@@ -84,6 +89,7 @@ py_library(
     srcs = [
         "image_segmenter.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         ":metadata_info",
@@ -98,6 +104,7 @@ py_library(
     srcs = [
         "nl_classifier.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         ":metadata_info",
@@ -111,6 +118,7 @@ py_library(
     srcs = [
         "audio_classifier.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         ":metadata_info",
@@ -124,6 +132,7 @@ py_library(
     srcs = [
         "bert_nl_classifier.py",
     ],
+    type_checking = True,
     visibility = ["//visibility:public"],
     deps = [
         ":metadata_info",

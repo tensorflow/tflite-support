@@ -1,4 +1,4 @@
-# Placeholder for internal Python strict library compatibility macro.
+# Placeholder: load py_library
 
 package(
     default_visibility = ["//tensorflow_lite_support:internal"],
@@ -10,6 +10,7 @@ py_library(
     srcs = [
         "audio_embedder.py",
     ],
+    type_checking = True,
     deps = [
         "//tensorflow_lite_support/python/task/audio/core:audio_record",
         "//tensorflow_lite_support/python/task/audio/core:tensor_audio",
@@ -26,6 +27,7 @@ py_library(
     srcs = [
         "audio_classifier.py",
     ],
+    type_checking = True,
     deps = [
         "//tensorflow_lite_support/python/task/audio/core:audio_record",
         "//tensorflow_lite_support/python/task/audio/core:tensor_audio",
