@@ -11,6 +11,7 @@ py_test(
     data = [
         "//tensorflow_lite_support/cc/test/testdata/task/text:nl_classifier_models",
     ],
+    type_checking = False,
     deps = [
         # build rule placeholder: google/protobuf:use_fast_cpp_protos dep,  # Automatically added go/proto_python_upb_flip
         # build rule placeholder: tensorflow dep,
@@ -31,6 +32,7 @@ py_test(
         "//tensorflow_lite_support/cc/test/testdata/task/text:albert_model",
         "//tensorflow_lite_support/cc/test/testdata/task/text:mobile_bert_model",
     ],
+    type_checking = False,
     deps = [
         # build rule placeholder: google/protobuf:use_fast_cpp_protos dep,  # Automatically added go/proto_python_upb_flip
         # build rule placeholder: tensorflow dep,
@@ -49,6 +51,7 @@ py_test(
         "//tensorflow_lite_support/cc/test/testdata/task/text:bert_clu_annotator_with_metadata",
     ],
     tags = ["not_run:arm"],
+    type_checking = False,
     deps = [
         # build rule placeholder: google/protobuf:use_fast_cpp_protos dep,  # Automatically added go/proto_python_upb_flip
         # build rule placeholder: tensorflow dep,

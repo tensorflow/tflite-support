@@ -10,6 +10,7 @@ py_test(
     data = [
         "//tensorflow_lite_support/cc/test/testdata/task/vision:test_images",
     ],
+    type_checking = False,
     deps = [
         # build rule placeholder: google/protobuf:use_fast_cpp_protos dep,  # Automatically added go/proto_python_upb_flip
         # build rule placeholder: numpy dep,

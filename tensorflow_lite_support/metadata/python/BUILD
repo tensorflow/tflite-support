@@ -19,6 +19,7 @@ py_library(
         ":metadata_parser_py",
     ],
     data = ["//tensorflow_lite_support/metadata:metadata_schema.fbs"],
+    type_checking = False,
     visibility = ["//visibility:public"],
     deps = [
         # build rule placeholder: numpy dep,
@@ -33,6 +34,7 @@ py_library(
 py_binary(
     name = "metadata_displayer",
     srcs = ["metadata_displayer.py"],
+    type_checking = False,
     visibility = [
         "//visibility:public",
     ],

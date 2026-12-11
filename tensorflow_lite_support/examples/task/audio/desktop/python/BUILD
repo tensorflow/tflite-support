@@ -14,6 +14,7 @@ py_binary(
     srcs = ["audio_classifier_demo.py"],
     data = ["//tensorflow_lite_support/examples/task/audio/desktop:audio_classifier_demo"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # build rule placeholder: tensorflow dep,
         "@absl_py//absl:app",

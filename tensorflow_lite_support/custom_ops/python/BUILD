@@ -11,6 +11,7 @@ package(
 py_library(
     name = "tflite_text_api",
     srcs = ["tflite_text_api.py"],
+    type_checking = False,
     deps = [
         # build rule placeholder: tensorflow dep,
         # build rule placeholder: tensorflow_text dep,
@@ -21,6 +22,7 @@ py_test(
     name = "ragged_tensor_to_tensor_test",
     srcs = ["ragged_tensor_to_tensor_test.py"],
     strict_deps = False,
+    type_checking = False,
     deps = [
         # build rule placeholder: google/protobuf:use_fast_cpp_protos dep,  # Automatically added go/proto_python_upb_flip
         # build rule placeholder: tensorflow dep,

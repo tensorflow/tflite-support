@@ -7,6 +7,7 @@ package(
 py_test(
     name = "audio_record_test",
     srcs = ["audio_record_test.py"],
+    type_checking = False,
     deps = [
         # build rule placeholder: google/protobuf:use_fast_cpp_protos dep,  # Automatically added go/proto_python_upb_flip
         # build rule placeholder: numpy dep,
@@ -21,6 +22,7 @@ py_test(
     data = [
         "//tensorflow_lite_support/cc/test/testdata/task/audio:test_audio_clips",
     ],
+    type_checking = False,
     deps = [
         # build rule placeholder: google/protobuf:use_fast_cpp_protos dep,  # Automatically added go/proto_python_upb_flip
         # build rule placeholder: numpy dep,

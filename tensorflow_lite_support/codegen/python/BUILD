@@ -33,6 +33,7 @@ py_binary(
         "codegen.py",
     ],
     strict_deps = False,
+    type_checking = False,
     deps = [
         ":_pywrap_codegen",
         "@absl_py//absl:app",
