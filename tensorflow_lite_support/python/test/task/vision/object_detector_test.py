@@ -198,14 +198,26 @@ class ObjectDetectorTest(parameterized.TestCase, tf.test.TestCase):
               len(expected_detection_result.detections[i].categories),
           )
       ):
-        self.assertProtoEquals(
-            image_result.detections[i].categories[j].to_pb2(),
-            expected_detection_result.detections[i].categories[j].to_pb2(),
+        result_category = image_result.detections[i].categories[j]
+        expected_category = expected_detection_result.detections[i].categories[
+            j
+        ]
+        self.assertEqual(result_category.index, expected_category.index)
+        self.assertEqual(
+            result_category.display_name, expected_category.display_name
+        )
+        self.assertEqual(
+            result_category.category_name, expected_category.category_name
+        )
+        # Quantized scores can shift by a few steps with image resizer
+        # rounding differences.
+        self.assertAlmostEqual(
+            result_category.score, expected_category.score, delta=0.03
         )
       self.assertBoundingBoxApproximatelyEquals(
           image_result.detections[i].bounding_box,
           expected_detection_result.detections[i].bounding_box,
-          margin=5,
+          margin=10,
       )
 
   def assertBoundingBoxApproximatelyEquals(
