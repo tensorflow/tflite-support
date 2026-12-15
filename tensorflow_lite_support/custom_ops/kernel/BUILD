@@ -12,10 +12,10 @@ cc_library(
     srcs = ["whitespace_tokenizer.cc"],
     hdrs = ["whitespace_tokenizer.h"],
     deps = [
+        "@icu//:common",
         "@org_tensorflow//tensorflow/lite:context",
         "@org_tensorflow//tensorflow/lite:string_util",
         "@org_tensorflow//tensorflow/lite/kernels:kernel_util",
-        "@utf_archive//:utf",
     ],
 )
 

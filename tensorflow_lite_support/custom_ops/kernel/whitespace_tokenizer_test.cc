@@ -182,6 +182,24 @@ TEST(WhitespaceTokenizerTest, MatrixRAGGEDOutput) {
                           "n", "o", "p", "q", "r"));
 }
 
+TEST(WhitespaceTokenizerTest, UnicodeWhitespace) {
+  // Splits on ASCII space, NBSP (U+00A0), and ideographic space (U+3000),
+  // while keeping U+FEFF (BOM / ZWNBSP, not Unicode White_Space) and valid
+  // U+FFFD intact.
+  WhitespaceTokenizerModel m(
+      RAGGED, {"hello\u00A0world\u3000😀 \uFEFFbom abc\uFFFDdef"}, {1});
+  m.CheckRowSplits({5});
+  EXPECT_THAT(
+      m.ExtractValuesTensorVector(),
+      ElementsAre("hello", "world", "😀", "\uFEFFbom", "abc\uFFFDdef"));
+}
+
+TEST(WhitespaceTokenizerTest, StopsOnTruncatedAndInvalidUtf8) {
+  WhitespaceTokenizerModel m(RAGGED, {"hello\xE2\x98", "foo \xFF bar"}, {2});
+  m.CheckRowSplits({1, 1});
+  EXPECT_THAT(m.ExtractValuesTensorVector(), ElementsAre("hello", "foo"));
+}
+
 }  // namespace test
 }  // namespace whitespace_tokenizer
 }  // namespace custom

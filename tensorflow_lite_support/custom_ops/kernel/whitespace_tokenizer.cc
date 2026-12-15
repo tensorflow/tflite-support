@@ -19,10 +19,12 @@ limitations under the License.
 #include <utility>
 #include <vector>
 
+#include "unicode/uchar.h"
+#include "unicode/utf8.h"
+#include "unicode/utypes.h"
 #include "tensorflow/lite/context.h"
 #include "tensorflow/lite/kernels/kernel_util.h"
 #include "tensorflow/lite/string_util.h"
-#include "libutf/utf.h"
 
 constexpr int kInput = 0;
 constexpr int kOutputValues = 0;
@@ -48,42 +50,37 @@ inline bool OutputIsPaddedTensor(TfLiteNode* node) {
   return NumOutputs(node) == 1;
 }
 
-inline int charntorune(Rune* r, const char* s, int n) {
-  const int bytes_read = chartorune(r, const_cast<char *>(s));
-  if (bytes_read > n) {
-    *r = Runeerror;
-    return 0;
-  }
-  return bytes_read;
-}
-
 std::vector<std::pair<const char*, int>> Tokenize(StringRef str) {
   const char* p = str.str;
-  int n = str.len;
+  const int len = str.len;
 
   std::vector<std::pair<const char*, int>> tokens;
   const char* start = nullptr;
-  while (n > 0) {
-    Rune r;
-    int c = charntorune(&r, p, n);
-    if (r == Runeerror) break;
+  // Using ICU C macros for UTF-8 iteration.
+  // ICU's unicode/utfiterator.h would require ICU 78 or later.
+  int i = 0;
+  while (i < len) {
+    const int char_start = i;
+    UChar32 c;
+    U8_NEXT(p, i, len, c);
+    if (c < 0) {
+      i = char_start;
+      break;
+    }
 
-    if (isspacerune(r)) {
+    if (u_isUWhiteSpace(c)) {
       if (start != nullptr) {
-        tokens.push_back({start, p - start});
+        tokens.push_back({start, static_cast<int>(p + char_start - start)});
       }
       start = nullptr;
     } else {
       if (start == nullptr) {
-        start = p;
+        start = p + char_start;
       }
     }
-
-    p += c;
-    n -= c;
   }
   if (start != nullptr) {
-    tokens.push_back({start, p - start});
+    tokens.push_back({start, static_cast<int>(p + i - start)});
   }
 
   return tokens;
