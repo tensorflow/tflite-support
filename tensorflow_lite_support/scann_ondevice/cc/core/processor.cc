@@ -16,7 +16,7 @@ limitations under the License.
 
 #include <cstdint>
 
-#include <glog/logging.h>
+#include "third_party/gloop/base/logging.h"
 #include "tensorflow_lite_support/scann_ondevice/cc/core/index_table_sum.h"
 #include "tensorflow_lite_support/scann_ondevice/cc/core/serialized_searcher.pb.h"
 

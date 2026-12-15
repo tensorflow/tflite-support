@@ -14,7 +14,7 @@ limitations under the License.
 ==============================================================================*/
 #include "tensorflow_lite_support/scann_ondevice/cc/core/partitioner.h"
 
-#include <glog/logging.h>
+#include "third_party/gloop/base/logging.h"
 #include "tensorflow_lite_support/scann_ondevice/cc/core/serialized_searcher.pb.h"
 
 using Eigen::MatrixXf;

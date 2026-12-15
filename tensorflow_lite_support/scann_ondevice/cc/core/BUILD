@@ -67,8 +67,8 @@ cc_library(
     hdrs = ["partitioner.h"],
     deps = [
         ":serialized_searcher_cc_proto",
+        "//third_party/gloop/base:logging",
         "@com_google_absl//absl/types:optional",
-        "@com_google_glog//:glog",
         "@eigen_archive//:eigen3",
     ],
 )
@@ -84,7 +84,7 @@ cc_library(
     deps = [
         ":serialized_searcher_cc_proto",
         ":top_n_amortized_constant",
-        "@com_google_glog//:glog",
+        "//third_party/gloop/base:logging",
         "@eigen_archive//:eigen3",
     ],
 )
@@ -98,11 +98,10 @@ cc_test(
         ":processor",
         ":searcher",
         ":serialized_searcher_cc_proto",
-        ":top_n_amortized_constant",
         "//tensorflow_lite_support/cc/port:gtest_main",
         "//tensorflow_lite_support/cc/port:proto2",
+        "//third_party/gloop/base:logging",
         "@com_google_absl//absl/synchronization",
-        "@com_google_glog//:glog",
         "@eigen_archive//:eigen3",
     ],
 )
@@ -113,9 +112,9 @@ cc_library(
     hdrs = ["indexer.h"],
     deps = [
         ":serialized_searcher_cc_proto",
+        "//third_party/gloop/base:logging",
         "@com_google_absl//absl/status",
         "@com_google_absl//absl/types:span",
-        "@com_google_glog//:glog",
     ],
 )
 
@@ -127,6 +126,6 @@ cc_test(
         ":serialized_searcher_cc_proto",
         "//tensorflow_lite_support/cc/port:gtest_main",
         "//tensorflow_lite_support/cc/port:proto2",
-        "@com_google_glog//:glog",
+        "//third_party/gloop/base:logging",
     ],
 )

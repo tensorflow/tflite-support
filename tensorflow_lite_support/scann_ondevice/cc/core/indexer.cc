@@ -17,8 +17,8 @@ limitations under the License.
 #include <cstdint>
 #include <limits>
 
-#include <glog/logging.h>
 #include "absl/status/status.h"  // from @com_google_absl
+#include "third_party/gloop/base/logging.h"
 #include "tensorflow_lite_support/scann_ondevice/cc/core/serialized_searcher.pb.h"
 
 using absl::Span;

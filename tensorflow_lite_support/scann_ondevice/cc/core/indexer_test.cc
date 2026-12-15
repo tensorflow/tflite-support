@@ -17,7 +17,7 @@ limitations under the License.
 #include <cstdint>
 #include <utility>
 
-#include <glog/logging.h>
+#include "third_party/gloop/base/logging.h"
 #include "tensorflow_lite_support/cc/port/gmock.h"
 #include "tensorflow_lite_support/cc/port/gtest.h"
 #include "tensorflow_lite_support/cc/port/proto2.h"

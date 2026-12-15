@@ -20,9 +20,9 @@ limitations under the License.
 #include <memory>
 #include <utility>
 
-#include <glog/logging.h>
 #include "absl/synchronization/mutex.h"  // from @com_google_absl
 #include "Eigen/Core"  // from @eigen_archive
+#include "third_party/gloop/base/logging.h"
 #include "tensorflow_lite_support/cc/port/gmock.h"
 #include "tensorflow_lite_support/cc/port/gtest.h"
 #include "tensorflow_lite_support/cc/port/proto2.h"
