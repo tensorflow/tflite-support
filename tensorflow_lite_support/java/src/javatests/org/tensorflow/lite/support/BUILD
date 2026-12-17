@@ -53,7 +53,6 @@ android_local_test(
 android_local_test(
     name = "ModelTest",
     srcs = ["model/ModelTest.java"],
-    jvm_flags = ["-Djava.library.path=third_party/tensorflow/lite/java"],
     manifest = "AndroidManifest.xml",
     nocompress_extensions = ["tflite"],
     tags = [
@@ -62,7 +61,6 @@ android_local_test(
         "notsan",
     ],
     test_class = "org.tensorflow.lite.support.model.ModelTest",
-    runtime_deps = ["@org_tensorflow//tensorflow/lite/java:libtensorflowlite_jni_stable.so"],
     deps = [
         ":test_lib",
         "//tensorflow_lite_support/java:tensorflowlite_support",
